@@ -35,9 +35,8 @@ rexec-broker:
   enabled: true
   service:
     external:
-      # External NodePorts
+      # External NodePort for clients (the control port is not exposed)
       clientNodePort: 30001
-      controlNodePort: 30002
   replicaCount: 1
 
 

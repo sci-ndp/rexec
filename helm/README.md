@@ -57,7 +57,6 @@ rexec-broker:
   service:
     external:
       clientNodePort: 30001
-      controlNodePort: 30002
   replicaCount: 1
 
 

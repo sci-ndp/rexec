@@ -177,7 +177,7 @@
         <thead><tr><th>Port</th><th>Service Name</th><th>Type</th><th>Who Connects</th></tr></thead>
         <tbody>
           <tr><td>30001(external)</td><td>rexec-broker-external-ip</td><td>NodePort</td><td>External clients (users)</td></tr>
-          <tr><td>30002(external)</td><td>rexec-broker-external-ip</td><td>NodePort</td><td>Management / control</td></tr>
+          <tr><td>5561(in-pod only)</td><td>&mdash;</td><td>loopback</td><td>Operators, via <code>kubectl exec</code> into the broker pod</td></tr>
           <tr><td>5560(internal)</td><td>rexec-broker-internal-ip</td><td>ClusterIP</td><td>Server pods (in-cluster)</td></tr>
           <tr><td>/rexec</td><td>rexec-server-deployment-api</td><td>Ingress (HTTP)</td><td>NDP EP API (internal)</td></tr>
           <tr><td>/api</td><td>ndp-ep-api</td><td>Ingress (HTTP)</td><td>External clients (users)</td></tr>
@@ -193,7 +193,6 @@
     <div class="pre-wrap">
       <pre><code>rexec-broker-external-ip  (NodePort)
   └── port 30001/TCP → broker frontend (client-facing)
-  └── port 30002/TCP → broker control
 
 rexec-broker-internal-ip  (ClusterIP)
   └── port 5560/TCP  → broker backend (server pod-facing)</code></pre>
