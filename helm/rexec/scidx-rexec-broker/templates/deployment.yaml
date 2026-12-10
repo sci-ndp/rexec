@@ -29,9 +29,6 @@ spec:
             - name: server
               containerPort: {{ .Values.ports.server }}
               protocol: TCP
-            - name: control
-              containerPort: {{ .Values.ports.control }}
-              protocol: TCP
           env:
             - name: AUTH_API_URL
               value: {{ default .Values.global.authApiUrl .Values.authApiUrl | quote }}
