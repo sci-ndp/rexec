@@ -51,6 +51,12 @@ spec:
               value: {{ default .Release.Namespace .Values.env.brokerNamespace | quote }}
             - name: REXEC_BROKER_PORT
               value: {{ .Values.env.brokerPort | quote }}
+            - name: REXEC_ROUTING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rexec-routing-key
+                  key: key
+                  optional: true
             - name: AUTH_API_URL
               value: {{ default .Values.global.authApiUrl .Values.authApiUrl | quote }}
             - name: ENABLE_GROUP_BASED_ACCESS

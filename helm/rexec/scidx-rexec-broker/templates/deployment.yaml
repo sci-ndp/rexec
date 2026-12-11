@@ -32,6 +32,11 @@ spec:
           env:
             - name: AUTH_API_URL
               value: {{ default .Values.global.authApiUrl .Values.authApiUrl | quote }}
+            - name: REXEC_ROUTING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rexec-routing-key
+                  key: key
           command:
             {{- toYaml .Values.command | nindent 12 }}
           {{- if .Values.resources }}
